@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Color Perú | Centro de Belleza en San Borja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --red: #E63946;
+            --red-light: #FF6B6B;
+            --red-dark: #C1121F;
+            --gold: #C9A96E;
+            --black: #0A0A0A;
+            --black-light: #111111;
+            --black-card: #151515;
+            --white: #F5F0EB;
+            --gray: #888888;
+            --gray-light: #CCCCCC;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--black); color: var(--white); overflow-x: hidden; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 4px; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulseGlow { 0%, 100% { text-shadow: 0 0 10px rgba(230, 57, 70, 0.5); } 50% { text-shadow: 0 0 30px rgba(230, 57, 70, 0.9), 0 0 60px rgba(230, 57, 70, 0.4); } }
+        @keyframes hairFall { 0% { transform: translateY(-100px) rotate(0deg) scaleX(0.5); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 0.8; } 100% { transform: translateY(100vh) rotate(360deg) scaleX(0.3); opacity: 0; } }
+        @keyframes hairSway { 0%, 100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(10px) rotate(5deg); } 75% { transform: translateX(-10px) rotate(-5deg); } }
+        @keyframes bannerSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .hair-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; }
+        .hair-strand { position: absolute; width: 2px; background: linear-gradient(to bottom, transparent, var(--red-light), var(--red), transparent); border-radius: 50%; opacity: 0.6; animation: hairFall linear infinite; }
+        .hair-strand::before { content: ''; position: absolute; top: 0; left: -1px; width: 4px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(230, 57, 70, 0.3), transparent); border-radius: 50%; filter: blur(2px); }
+        .hair-curl { position: absolute; width: 8px; height: 20px; border: 1.5px solid var(--red-light); border-radius: 50%; opacity: 0.5; animation: hairFall linear infinite, hairSway ease-in-out infinite; }
+
+        .bottom-banner { position: fixed; bottom: 0; left: 0; width: 100%; background: linear-gradient(135deg, var(--red-dark), var(--red), var(--red-dark)); padding: 12px 0; z-index: 1001; overflow: hidden; border-top: 2px solid var(--gold); box-shadow: 0 -5px 30px rgba(230, 57, 70, 0.4); }
+        .banner-track { display: flex; width: max-content; animation: bannerSlide 20s linear infinite; }
+        .banner-item { display: flex; align-items: center; gap: 50px; padding: 0 50px; white-space: nowrap; }
+        .banner-item span { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); letter-spacing: 2px; }
+        .banner-item i { color: var(--gold); font-size: 1rem; }
+        .banner-close { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); border: none; color: var(--white); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 0.8rem; z-index: 1002; transition: all 0.3s ease; }
+        .banner-close:hover { background: var(--black); color: var(--red); }
+
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s ease; background: transparent; }
+        nav.scrolled { background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px); padding: 15px 50px; box-shadow: 0 2px 30px rgba(0,0,0,0.5); }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 600; color: var(--red); letter-spacing: 3px; text-decoration: none; animation: pulseGlow 3s ease-in-out infinite; }
+        .logo span { color: var(--white); font-weight: 300; }
+
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.85rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; position: relative; transition: color 0.3s ease; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--red); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--red); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-contact { display: flex; align-items: center; gap: 15px; }
+        .nav-contact a { color: var(--red); font-size: 1.2rem; transition: transform 0.3s ease; }
+        .nav-contact a:hover { transform: scale(1.2); color: var(--red-light); }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+        .hamburger span { width: 30px; height: 1px; background: var(--red); transition: all 0.3s ease; }
+
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.9) 100%), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover no-repeat; z-index: -1; }
+        .hero-content { text-align: center; z-index: 1; max-width: 900px; padding: 0 30px; }
+
+        .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--red); letter-spacing: 8px; text-transform: uppercase; margin-bottom: 20px; animation: fadeIn 1.5s ease forwards; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 400; line-height: 1.1; margin-bottom: 25px; color: var(--red); text-shadow: 0 0 20px rgba(230, 57, 70, 0.5), 0 0 40px rgba(230, 57, 70, 0.3); animation: shimmer 3s linear infinite, fadeInUp 1s ease forwards 0.3s, pulseGlow 3s ease-in-out infinite; }
+        .hero-description { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--gray-light); margin-bottom: 40px; line-height: 1.6; animation: fadeInUp 1s ease forwards 0.5s; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease forwards 0.7s; }
+
+        .btn-primary { padding: 16px 45px; background: transparent; border: 1px solid var(--red); color: var(--red); font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--red); transition: left 0.4s ease; z-index: -1; }
+        .btn-primary:hover { color: var(--white); box-shadow: 0 0 30px rgba(230, 57, 70, 0.5); }
+        .btn-primary:hover::before { left: 0; }
+
+        .btn-secondary { padding: 16px 45px; background: var(--red); color: var(--white); font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; border: 1px solid var(--red); transition: all 0.4s ease; }
+        .btn-secondary:hover { background: transparent; color: var(--red); box-shadow: 0 0 30px rgba(230, 57, 70, 0.4); }
+
+        .scroll-indicator { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; animation: float 2s ease infinite; }
+        .scroll-indicator span { font-size: 0.7rem; letter-spacing: 3px; color: var(--gray); text-transform: uppercase; }
+        .scroll-indicator i { color: var(--red); font-size: 1.2rem; }
+
+        section { padding: 100px 50px; position: relative; }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-label { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--red); letter-spacing: 6px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 400; color: var(--red); margin-bottom: 20px; text-shadow: 0 0 15px rgba(230, 57, 70, 0.3); }
+        .section-line { width: 60px; height: 1px; background: var(--red); margin: 0 auto; }
+
+        .about { background: var(--black-light); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1200px; margin: 0 auto; align-items: center; }
+        .about-image { position: relative; }
+        .about-image img { width: 100%; height: 600px; object-fit: cover; filter: grayscale(30%); transition: filter 0.5s ease; }
+        .about-image:hover img { filter: grayscale(0%); }
+        .about-image::before { content: ''; position: absolute; top: -20px; left: -20px; width: 100%; height: 100%; border: 1px solid var(--red); z-index: -1; }
+        .about-content h3 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 400; color: var(--red); margin-bottom: 25px; line-height: 1.3; text-shadow: 0 0 10px rgba(230, 57, 70, 0.2); }
+        .about-content p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--gray-light); line-height: 1.8; margin-bottom: 20px; font-weight: 300; }
+        .about-stats { display: flex; gap: 40px; margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(230, 57, 70, 0.2); }
+        .stat-item h4 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--red); font-weight: 400; text-shadow: 0 0 10px rgba(230, 57, 70, 0.3); }
+        .stat-item p { font-size: 0.85rem; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; margin-top: 5px; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .service-card { background: var(--black-card); padding: 50px 35px; border: 1px solid rgba(230, 57, 70, 0.1); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+        .service-card:hover { border-color: rgba(230, 57, 70, 0.3); transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(230, 57, 70, 0.1); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon { font-size: 2.5rem; color: var(--red); margin-bottom: 25px; text-shadow: 0 0 10px rgba(230, 57, 70, 0.3); }
+        .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; color: var(--red); margin-bottom: 15px; }
+        .service-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gray); line-height: 1.7; font-weight: 300; }
+
+        .gallery { background: var(--black-light); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1400px; margin: 0 auto; }
+        .gallery-item { position: relative; overflow: hidden; aspect-ratio: 3/4; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, filter 0.4s ease; filter: grayscale(40%); }
+        .gallery-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+        .gallery-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px; background: linear-gradient(to top, rgba(10,10,10,0.9), transparent); opacity: 0; transition: opacity 0.4s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--red); }
+
+        .reviews-container { max-width: 1000px; margin: 0 auto; }
+        .review-card { background: var(--black-card); padding: 50px; border-left: 3px solid var(--red); margin-bottom: 30px; position: relative; }
+        .review-card::before { content: '"'; position: absolute; top: 20px; right: 30px; font-family: 'Playfair Display', serif; font-size: 6rem; color: rgba(230, 57, 70, 0.1); line-height: 1; }
+        .review-stars { color: var(--red); margin-bottom: 20px; font-size: 1rem; text-shadow: 0 0 5px rgba(230, 57, 70, 0.3); }
+        .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--gray-light); line-height: 1.7; margin-bottom: 25px; }
+        .review-author { display: flex; align-items: center; gap: 15px; }
+        .review-author-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--white); font-weight: 600; box-shadow: 0 0 15px rgba(230, 57, 70, 0.4); }
+        .review-author-info h5 { font-family: 'Montserrat', sans-serif; font-size: 0.95rem; color: var(--white); font-weight: 500; margin-bottom: 3px; }
+        .review-author-info span { font-size: 0.8rem; color: var(--gray); }
+        .review-rating-badge { position: absolute; top: 30px; right: 30px; background: var(--red); color: var(--white); padding: 8px 16px; font-weight: 600; font-size: 0.85rem; box-shadow: 0 0 15px rgba(230, 57, 70, 0.4); }
+
+        .location { background: var(--black-light); padding: 0; }
+        .location-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+        .location-info { padding: 100px 60px; display: flex; flex-direction: column; justify-content: center; }
+        .location-info h3 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 400; color: var(--red); margin-bottom: 40px; text-shadow: 0 0 15px rgba(230, 57, 70, 0.3); }
+        .location-detail { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 30px; }
+        .location-detail i { color: var(--red); font-size: 1.3rem; margin-top: 5px; width: 25px; text-shadow: 0 0 8px rgba(230, 57, 70, 0.4); }
+        .location-detail div h4 { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 500; color: var(--white); margin-bottom: 5px; letter-spacing: 2px; text-transform: uppercase; }
+        .location-detail div p, .location-detail div a { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gray-light); text-decoration: none; line-height: 1.6; transition: color 0.3s ease; }
+        .location-detail div a:hover { color: var(--red); }
+        .location-map { position: relative; overflow: hidden; }
+        .location-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(92%) contrast(83%); }
+
+        footer { background: var(--black); border-top: 1px solid rgba(230, 57, 70, 0.1); padding: 80px 50px 40px; margin-bottom: 50px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto 60px; }
+        .footer-brand .logo { font-size: 2rem; margin-bottom: 20px; display: inline-block; }
+        .footer-brand p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gray); line-height: 1.7; font-weight: 300; }
+        .footer-column h4 { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 500; color: var(--red); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 25px; }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        .footer-column ul li a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+        .footer-column ul li a:hover { color: var(--red); }
+        .social-links { display: flex; gap: 15px; margin-top: 25px; }
+        .social-links a { width: 45px; height: 45px; border: 1px solid rgba(230, 57, 70, 0.3); display: flex; align-items: center; justify-content: center; color: var(--red); font-size: 1.1rem; transition: all 0.3s ease; }
+        .social-links a:hover { background: var(--red); color: var(--white); border-color: var(--red); box-shadow: 0 0 20px rgba(230, 57, 70, 0.4); }
+        .footer-bottom { text-align: center; padding-top: 40px; border-top: 1px solid rgba(230, 57, 70, 0.1); max-width: 1200px; margin: 0 auto; }
+        .footer-bottom p { font-size: 0.8rem; color: var(--gray); letter-spacing: 1px; }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            .about-grid, .location-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 25px; }
+            .nav-links { position: fixed; top: 0; right: -100%; width: 80%; height: 100vh; background: var(--black); flex-direction: column; justify-content: center; align-items: center; gap: 40px; transition: right 0.4s ease; }
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; }
+            .hero-title { font-size: 3rem; }
+            section { padding: 60px 25px; }
+            .services-grid, .gallery-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-image::before { display: none; }
+            .location-info { padding: 60px 30px; }
+            .bottom-banner { padding: 10px 0; }
+            .banner-item span { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hair-container" id="hairContainer"></div>
+
+    <div class="bottom-banner" id="bottomBanner">
+        <button class="banner-close" id="bannerClose" title="Cerrar"><i class="fas fa-times"></i></button>
+        <div class="banner-track">
+            <div class="banner-item">
+                <i class="fas fa-scissors"></i>
+                <span>¡Promoción Especial! 20% de descuento en coloración este mes</span>
+                <i class="fas fa-star"></i>
+                <span>Agenda tu cita al +51 990 560 225</span>
+                <i class="fas fa-phone"></i>
+                <span>Horario: Lunes a Sábado 9am - 7pm</span>
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Av. de las Artes Nte. 1590, San Borja</span>
+                <i class="fas fa-gift"></i>
+                <span>¡Primera visita incluye tratamiento hidratante gratis!</span>
+            </div>
+            <div class="banner-item">
+                <i class="fas fa-scissors"></i>
+                <span>¡Promoción Especial! 20% de descuento en coloración este mes</span>
+                <i class="fas fa-star"></i>
+                <span>Agenda tu cita al +51 990 560 225</span>
+                <i class="fas fa-phone"></i>
+                <span>Horario: Lunes a Sábado 9am - 7pm</span>
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Av. de las Artes Nte. 1590, San Borja</span>
+                <i class="fas fa-gift"></i>
+                <span>¡Primera visita incluye tratamiento hidratante gratis!</span>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <a href="#" class="logo">HAIR <span>COLOR</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+        <div class="nav-contact">
+            <a href="https://wa.me/51990560225" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/haircolorperu" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/haircolorperu" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Centro de Belleza en San Borja</p>
+            <h1 class="hero-title">Hair Color Perú</h1>
+            <p class="hero-description">
+                Más que un salón, una experiencia de belleza. Transformamos tu look con técnicas de vanguardia 
+                y productos de la más alta calidad en el corazón de San Borja.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/51990560225" target="_blank" class="btn-primary">Reservar Cita</a>
+                <a href="#servicios" class="btn-secondary">Nuestros Servicios</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Descubrir</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="about" id="nosotros">
+        <div class="section-header reveal">
+            <span class="section-label">Nuestra Esencia</span>
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-image reveal">
+                <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior elegante de Hair Color Perú">
+            </div>
+            <div class="about-content reveal">
+                <h3>Una Experiencia Transformadora en el Corazón de San Borja</h3>
+                <p>
+                    En <strong style="color: #E63946;">Hair Color Perú</strong> no somos solo un centro de belleza, somos una experiencia transformadora. 
+                    Ubicados estratégicamente en <strong>Av. de las Artes Nte. 1590, San Borja</strong>, nos hemos convertido en 
+                    la elección preferida para quienes buscan realzar su belleza de manera excepcional.
+                </p>
+                <p>
+                    Nuestro equipo de estilistas altamente capacitados está listo para brindarte los tratamientos de color 
+                    que hagan resaltar tu personalidad. Cada visita se convierte en un momento de bienestar y cuidado personal 
+                    en un ambiente diseñado exclusivamente para tu confort.
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h4>4.7</h4>
+                        <p>Rating Promedio</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>82+</h4>
+                        <p>Opiniones</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>10+</h4>
+                        <p>Años de Experiencia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="section-header reveal">
+            <span class="section-label">Lo Que Ofrecemos</span>
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-palette"></i></div>
+                <h3>Coloración Profesional</h3>
+                <p>Coloraciones vibrantes y personalizadas que realzan tu personalidad. Utilizamos productos de alta calidad para asegurar resultados duraderos y un cabello saludable.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-cut"></i></div>
+                <h3>Cortes de Cabello</h3>
+                <p>Cortes modernos y clásicos adaptados a la forma de tu rostro. Nuestros estilistas se actualizan constantemente en las últimas tendencias internacionales.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-spa"></i></div>
+                <h3>Tratamientos Capilares</h3>
+                <p>Tratamientos hidratantes, reparadores y nutritivos que devuelven la vida y el brillo a tu cabello. Recupera la salud de tu melena con nuestros especialistas.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-wind"></i></div>
+                <h3>Peinados para Eventos</h3>
+                <p>Peinados sofisticados para bodas, fiestas y ocasiones especiales. Luce espectacular en ese día tan importante con un look diseñado exclusivamente para ti.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-magic"></i></div>
+                <h3>Maquillaje Profesional</h3>
+                <p>Maquillaje de alta definición para cualquier ocasión. Desde looks naturales hasta los más elaborados, nuestro equipo realzará tu belleza natural.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+                <h3>Manicure & Pedicure</h3>
+                <p>Cuidado completo de manos y pies con técnicas profesionales. Disfruta de una experiencia relajante mientras embellecemos tus uñas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="galeria">
+        <div class="section-header reveal">
+            <span class="section-label">Nuestro Trabajo</span>
+            <h2 class="section-title">Galería</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Coloración profesional">
+                <div class="gallery-overlay"><h4>Coloración Vibrante</h4></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tratamiento capilar">
+                <div class="gallery-overlay"><h4>Tratamientos de Lujo</h4></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Corte moderno">
+                <div class="gallery-overlay"><h4>Cortes de Tendencia</h4></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Peinado elegante">
+                <div class="gallery-overlay"><h4>Peinados Especiales</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="opiniones">
+        <div class="section-header reveal">
+            <span class="section-label">Testimonios</span>
+            <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="reviews-container">
+            <div class="review-card reveal">
+                <div class="review-rating-badge">4.7 ★</div>
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">"La atención y los servicios son excelentes, te sientes como en casa, el maquillaje es estupendo. Muchos abrazos a Mili y a todas las chicas. Sin duda el mejor salón de San Borja."</p>
+                <div class="review-author">
+                    <div class="review-author-avatar">CG</div>
+                    <div class="review-author-info"><h5>Carla G.</h5><span>Cliente frecuente · San Borja</span></div>
+                </div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"Una experiencia increíble desde que entras por la puerta. El ambiente es acogedor, relajante y el equipo de estilistas realmente sabe lo que hace. Mi coloración quedó perfecta."</p>
+                <div class="review-author">
+                    <div class="review-author-avatar">ML</div>
+                    <div class="review-author-info"><h5>María L.</h5><span>Cliente satisfecha · Lima</span></div>
+                </div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"He probado muchos salones en Lima y Hair Color Perú es definitivamente el mejor. La atención personalizada, la calidad de los productos y los resultados superan todas las expectativas."</p>
+                <div class="review-author">
+                    <div class="review-author-avatar">AR</div>
+                    <div class="review-author-info"><h5>Ana R.</h5><span>Cliente VIP · Miraflores</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location" id="ubicacion">
+        <div class="location-grid">
+            <div class="location-info reveal">
+                <span class="section-label">Encuéntranos</span>
+                <h3>Visítanos en San Borja</h3>
+                <div class="location-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div><h4>Dirección</h4><p>Av. de las Artes Nte. 1590,<br>San Borja 15037, Lima, Perú</p></div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <div><h4>Teléfono</h4><a href="tel:+51990560225">+51 990 560 225</a></div>
+                </div>
+                <div class="location-detail">
+                    <i class="fab fa-whatsapp"></i>
+                    <div><h4>WhatsApp</h4><a href="https://wa.me/51990560225" target="_blank">+51 990 560 225</a></div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-clock"></i>
+                    <div><h4>Horario de Atención</h4><p>Lunes a Sábado: 9:00 a.m. - 7:00 p.m.<br>Domingo: Cerrado</p></div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-subway"></i>
+                    <div><h4>Referencia</h4><p>Cerca de la Estación La Cultura (Metropolitano)<br>A 2.25 km del centro de San Borja</p></div>
+                </div>
+                <div class="social-links" style="margin-top: 40px;">
+                    <a href="https://www.instagram.com/haircolorperu" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/haircolorperu" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@haircolorperu" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/51990560225" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="location-map reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.234567890123!2d-77.0081234!3d-12.1045678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8abcdef1234%3A0x567890abcdef1234!2sAv.%20de%20las%20Artes%20Nte.%201590%2C%20San%20Borja%2015037%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">HAIR <span>COLOR</span></a>
+                <p>Más que un salón, una experiencia de belleza. Transformamos tu look con técnicas de vanguardia en el corazón de San Borja, Lima.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/haircolorperu" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/haircolorperu" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@haircolorperu" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/51990560225" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Servicios</h4>
+                <ul>
+                    <li><a href="#servicios">Coloración</a></li>
+                    <li><a href="#servicios">Cortes</a></li>
+                    <li><a href="#servicios">Tratamientos</a></li>
+                    <li><a href="#servicios">Peinados</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="tel:+51990560225">+51 990 560 225</a></li>
+                    <li><a href="https://wa.me/51990560225">WhatsApp</a></li>
+                    <li><a href="#ubicacion">Av. de las Artes Nte. 1590</a></li>
+                    <li><a href="#ubicacion">San Borja, Lima</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Hair Color Perú. Todos los derechos reservados. Diseñado con elegancia en San Borja, Lima.</p>
+        </div>
+    </footer>
+
+    <script>
+        function createHairStrands() {
+            const container = document.getElementById('hairContainer');
+            for (let i = 0; i < 25; i++) {
+                const strand = document.createElement('div');
+                strand.classList.add('hair-strand');
+                strand.style.left = Math.random() * 100 + '%';
+                strand.style.width = (1 + Math.random() * 2) + 'px';
+                strand.style.height = (30 + Math.random() * 80) + 'px';
+                strand.style.animationDuration = (8 + Math.random() * 12) + 's';
+                strand.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(strand);
+            }
+            for (let i = 0; i < 10; i++) {
+                const curl = document.createElement('div');
+                curl.classList.add('hair-curl');
+                curl.style.left = Math.random() * 100 + '%';
+                curl.style.animationDuration = (10 + Math.random() * 15) + 's, ' + (3 + Math.random() * 2) + 's';
+                curl.style.animationDelay = Math.random() * 8 + 's, 0s';
+                container.appendChild(curl);
+            }
+        }
+        createHairStrands();
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        const bannerClose = document.getElementById('bannerClose');
+        const bottomBanner = document.getElementById('bottomBanner');
+        bannerClose.addEventListener('click', () => {
+            bottomBanner.style.transform = 'translateY(100%)';
+            bottomBanner.style.transition = 'transform 0.5s ease';
+            setTimeout(() => { bottomBanner.style.display = 'none'; document.querySelector('footer').style.marginBottom = '0'; }, 500);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
